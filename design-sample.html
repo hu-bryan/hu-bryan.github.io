@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Design Sample — Dummit &amp; Foote</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Archivo at 125% width ≈ Helvetica / Univers Bold Extended used on the cover -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       PALETTE — sampled from the Dummit & Foote 3rd ed. cover scan
+       ============================================================ */
+    :root {
+      --frame:        #BC5F38;  /* terracotta outer border            */
+      --grad-top:     #FDD56E;  /* warm yellow, top of cover          */
+      --grad-mid:     #E4A152;  /* apricot, middle of cover           */
+      --grad-bottom:  #B3451E;  /* burnt orange, bottom of cover      */
+      --rule-blue:    #005CA8;  /* horizontal rules                   */
+      --title-green:  #00722C;  /* "ABSTRACT ALGEBRA"                 */
+      --edition-red:  #8E2C08;  /* "THIRD EDITION" (tiny text; approx) */
+      --author-white: #FFFFFF;  /* author names                       */
+      --paper:        #FFFFFF;  /* interior page                      */
+      --ink:          #000000;  /* interior text                      */
+
+      --cover-gradient: linear-gradient(180deg,
+        #FDD56E 0%, #F9C869 8%, #F0B45E 20%, #E4A152 31%, #D98B43 45%,
+        #D07B3A 56%, #C96C2F 68%, #C15D29 79%, #B3451E 100%);
+
+      /* ============================================================
+         FONTS
+         cover   : bold EXTENDED grotesque, widely tracked
+                   (Helvetica/Univers Bold Extended → Archivo @ 125% width)
+         headings: Lucida Sans (chapter titles, section heads)
+         body    : Times Roman
+         ============================================================ */
+      --font-cover:   "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --cover-stretch: 125%;
+      --font-heading: "Lucida Sans", "Lucida Grande", "Lucida Sans Unicode", "Segoe UI", sans-serif;
+      --font-body:    "Times New Roman", Times, "Nimbus Roman", "Tinos", serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 19px;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 32px 16px 80px; }
+
+    /* ---------- section labels for this sample page ---------- */
+    .label {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--rule-blue);
+      margin: 56px 0 12px;
+      border-bottom: 2px solid var(--rule-blue);
+      padding-bottom: 4px;
+    }
+
+    /* ======================= COVER HERO ======================= */
+    .cover {
+      border: 22px solid var(--frame);
+      background: var(--cover-gradient);
+      padding: 56px 0 72px;
+      position: relative;
+    }
+    .cover .line {
+      border-bottom: 4px solid var(--rule-blue);
+      padding: 0 28px 6px;
+      margin-bottom: 38px;
+      min-height: 4px;
+    }
+    .cover .title,
+    .cover .edition,
+    .cover .author,
+    .corner h3,
+    .btn { font-stretch: var(--cover-stretch); }
+
+    .cover .title {
+      font-family: var(--font-cover);
+      font-weight: 700;
+      color: var(--title-green);
+      font-size: clamp(1.4rem, 5vw, 2.6rem);
+      letter-spacing: 0.4em;
+      line-height: 1;
+      margin: 0;
+    }
+    .cover .edition {
+      font-family: var(--font-cover);
+      font-weight: 700;
+      color: var(--edition-red);
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-align: right;
+      padding: 0 28px;
+      margin: -26px 0 110px;
+    }
+    .cover .author {
+      font-family: var(--font-cover);
+      font-weight: 700;
+      color: var(--author-white);
+      font-size: clamp(0.95rem, 2.6vw, 1.3rem);
+      letter-spacing: 0.3em;
+      text-align: right;
+      margin: 0;
+    }
+
+    /* ======================= SWATCHES ======================= */
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+    }
+    .swatch {
+      border: 1px solid #0002;
+      background: var(--paper);
+    }
+    .swatch .chip { height: 90px; }
+    .swatch .meta {
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      padding: 8px 10px;
+      line-height: 1.35;
+    }
+    .swatch .meta b { display: block; font-weight: 600; }
+    .swatch .meta code { font-family: "Lucida Console", Consolas, monospace; }
+
+    .gradient-strip {
+      height: 64px;
+      background: linear-gradient(90deg,
+        #FDD56E 0%, #F9C869 8%, #F0B45E 20%, #E4A152 31%, #D98B43 45%,
+        #D07B3A 56%, #C96C2F 68%, #C15D29 79%, #B3451E 100%);
+      border: 8px solid var(--frame);
+      margin-top: 14px;
+    }
+
+    /* ======================= INTERIOR TYPE ======================= */
+    .page {
+      background: var(--paper);
+      border: 1px solid #0002;
+      box-shadow: 0 2px 10px #0001;
+      padding: 48px clamp(16px, 6vw, 72px) 56px;
+    }
+    .chapter-kicker {
+      font-family: var(--font-heading);
+      text-align: center;
+      font-size: 1.75rem;
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+    .chapter-title {
+      font-family: var(--font-heading);
+      font-weight: 400;
+      text-align: center;
+      font-size: clamp(2.2rem, 6vw, 3.1rem);
+      margin: 28px 0 90px;
+    }
+    .section-head {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 1.3rem;
+      margin: 0 0 18px;
+    }
+    .page p { margin: 0 0 1em; text-align: justify; hyphens: auto; }
+    .runin { font-weight: 700; }
+    .var { font-style: italic; }
+
+    /* ======================= "CORNERS" ======================= */
+    .corners {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .corner {
+      border: 12px solid var(--frame);
+      padding: 22px 20px 26px;
+      min-height: 200px;
+    }
+    .corner h3 {
+      font-family: var(--font-cover);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      font-size: 1.15rem;
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 3px solid var(--rule-blue);
+    }
+    .corner p { margin: 0; font-size: 1.02rem; }
+    .corner.top    { background: var(--grad-top); }
+    .corner.top h3 { color: var(--title-green); }
+    .corner.mid    { background: var(--grad-mid); }
+    .corner.mid h3 { color: var(--title-green); }
+    .corner.bottom { background: var(--grad-bottom); color: var(--author-white); }
+    .corner.bottom h3 { color: var(--author-white); }
+    .corner.paper  { background: var(--paper); }
+    .corner.paper h3 { color: var(--rule-blue); border-color: var(--title-green); }
+
+    /* ======================= LINKS / BUTTONS ======================= */
+    .ui-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    a { color: var(--rule-blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--title-green); }
+    .btn {
+      font-family: var(--font-cover);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      font-size: 0.85rem;
+      text-decoration: none;
+      padding: 10px 18px;
+      border: 3px solid var(--rule-blue);
+      color: var(--rule-blue);
+      background: var(--grad-top);
+    }
+    .btn:hover { background: var(--rule-blue); color: var(--grad-top); }
+    .btn.solid { background: var(--title-green); color: var(--author-white); border-color: var(--title-green); }
+    .btn.solid:hover { background: var(--frame); border-color: var(--frame); }
+
+    /* ======================= SHARED STICKER BOARD ======================= */
+    /* Positions are stored in a fixed 1600 × 1000 coordinate space so every
+       visitor sees the same layout, whatever their screen size. */
+    .board {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      container-type: inline-size;     /* lets stickers size with cqw units */
+      overflow: hidden;
+      border: 12px solid var(--frame);
+      background-color: var(--paper);
+      background-image: repeating-linear-gradient(180deg,
+        transparent 0 calc(10% - 2px), #005CA833 calc(10% - 2px) 10%);
+    }
+    .sticker {
+      position: absolute;
+      left: 0; top: 0;
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 3.4cqw;
+      line-height: 1;
+      padding: 0.35em 0.6em;
+      border-radius: 0.45em;
+      border: 0.1em solid #fff;
+      box-shadow: 0 0.12em 0.3em #0004;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;              /* drag instead of scrolling on phones */
+      white-space: nowrap;
+    }
+    .sticker:not(.dragging) { transition: left .15s linear, top .15s linear; }
+    .sticker.dragging { cursor: grabbing; scale: 1.06; box-shadow: 0 0.3em 0.6em #0005; }
+    .sticker.green  { background: var(--title-green); color: #fff; rotate: -4deg; }
+    .sticker.yellow { background: var(--grad-top);    color: var(--title-green); rotate: 3deg; }
+    .sticker.blue   { background: var(--rule-blue);   color: #fff; rotate: -2deg; }
+    .sticker.terra  { background: var(--frame);       color: #fff; rotate: 5deg; }
+    .sticker.paper  { background: #fff; color: #000; border-color: #000; rotate: -6deg; }
+    .sticker.orange { background: var(--grad-bottom); color: #fff; rotate: 2deg; }
+    .board-status {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      margin-top: 8px;
+      color: #555;
+    }
+    .board-status .dot { display: inline-block; width: .6em; height: .6em; border-radius: 50%; background: #999; margin-right: .4em; }
+    .board-status.live .dot    { background: var(--title-green); }
+    .board-status.offline .dot { background: var(--edition-red); }
+
+    .font-notes td, .font-notes th {
+      text-align: left; vertical-align: top; padding: 8px 12px 8px 0;
+      border-bottom: 1px solid #0002;
+    }
+    .font-notes { border-collapse: collapse; width: 100%; font-size: 1rem; }
+    .font-notes th { font-family: var(--font-heading); font-weight: 600; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- ================= COVER-STYLE HERO ================= -->
+    <div class="label">1 · Cover-style hero</div>
+    <header class="cover">
+      <div class="line"><h1 class="title">HONGYI</h1></div>
+      <div class="line"><p class="title">BRIAN HU</p></div>
+      <div class="line"></div>
+      <p class="edition">MATHEMATICS · ML / AI</p>
+      <div class="line"><p class="author">RESEARCH &amp; TEACHING</p></div>
+      <div class="line" style="margin-bottom:0"><p class="author">OTHER CORNERS</p></div>
+    </header>
+
+    <!-- ================= PALETTE ================= -->
+    <div class="label">2 · Palette (sampled from the cover)</div>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:var(--frame)"></div>
+        <div class="meta"><b>Frame terracotta</b><code>#BC5F38</code></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--grad-top)"></div>
+        <div class="meta"><b>Cover yellow (top)</b><code>#FDD56E</code></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--grad-mid)"></div>
+        <div class="meta"><b>Apricot (middle)</b><code>#E4A152</code></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--grad-bottom)"></div>
+        <div class="meta"><b>Burnt orange (bottom)</b><code>#B3451E</code></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--rule-blue)"></div>
+        <div class="meta"><b>Rule blue</b><code>#005CA8</code></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--title-green)"></div>
+        <div class="meta"><b>Title green</b><code>#00722C</code></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--edition-red)"></div>
+        <div class="meta"><b>Edition red</b><code>#8E2C08</code> (approx.)</div></div>
+      <div class="swatch"><div class="chip" style="background:#000"></div>
+        <div class="meta"><b>Interior ink / paper</b><code>#000000 / #FFFFFF</code></div></div>
+    </div>
+    <div class="gradient-strip" aria-hidden="true"></div>
+
+    <!-- ================= INTERIOR PAGE ================= -->
+    <div class="label">3 · Interior page typography</div>
+    <article class="page">
+      <p class="chapter-kicker">CHAPTER 2</p>
+      <h2 class="chapter-title">Subgroups</h2>
+
+      <h3 class="section-head">2.1 DEFINITION AND EXAMPLES</h3>
+      <p>
+        One basic method for unravelling the structure of any mathematical object which is
+        defined by a set of axioms is to study <em>subsets</em> of that object which also
+        <em>satisfy the same axioms</em>. We begin this program by discussing subgroups of a
+        group. A second basic method for unravelling structure is to study quotients of an
+        object; the notion of a quotient group, which is a way (roughly speaking) of collapsing
+        one group onto a smaller group, will be dealt with in the next chapter.
+      </p>
+      <p>
+        <span class="runin">Definition.</span>&ensp;Let <span class="var">G</span> be a group.
+        The subset <span class="var">H</span> of <span class="var">G</span> is a
+        <em>subgroup</em> of <span class="var">G</span> if <span class="var">H</span> is
+        nonempty and <span class="var">H</span> is closed under products and inverses (i.e.,
+        <span class="var">x</span>, <span class="var">y</span> ∈ <span class="var">H</span>
+        implies <span class="var">x</span><sup>−1</sup> ∈ <span class="var">H</span> and
+        <span class="var">xy</span> ∈ <span class="var">H</span>).
+      </p>
+    </article>
+
+    <!-- ================= CORNERS ================= -->
+    <div class="label">4 · "Corner" cards in each palette tone</div>
+    <div class="corners">
+      <section class="corner top">
+        <h3>RESEARCH</h3>
+        <p>Placeholder text for a research corner. Body text stays in Times on every tone.</p>
+      </section>
+      <section class="corner mid">
+        <h3>TEACHING</h3>
+        <p>Placeholder text. Note: green on apricot is lower contrast (~2.8:1), so keep it to big bold titles.</p>
+      </section>
+      <section class="corner bottom">
+        <h3>OTHERS</h3>
+        <p>Bottom-of-cover orange needs white text, just like the author names.</p>
+      </section>
+      <section class="corner paper">
+        <h3>NOTES</h3>
+        <p>A plain "interior page" corner: white paper, black ink, blue title.</p>
+      </section>
+    </div>
+
+    <!-- ================= LINKS & BUTTONS ================= -->
+    <div class="label">5 · Links &amp; buttons</div>
+    <div class="ui-row">
+      <a class="btn" href="#">HOME</a>
+      <a class="btn" href="#">RESEARCH</a>
+      <a class="btn solid" href="#">CV (PDF)</a>
+      <span>An inline <a href="#">text link in rule blue</a> that turns green on hover.</span>
+    </div>
+
+    <!-- ================= SHARED STICKER BOARD ================= -->
+    <div class="label">6 · Shared sticker board (Firebase)</div>
+    <p style="font-size:1rem;margin:0 0 12px">
+      Drag the stickers. Everyone visiting sees the same positions, live.
+    </p>
+    <div class="board" id="board">
+      <!-- data-key must match the allowed IDs in the database rules; data-x/y = default spot -->
+      <div class="sticker green"  data-key="forall"   data-x="120"  data-y="130">∀ε &gt; 0</div>
+      <div class="sticker yellow" data-key="in"       data-x="620"  data-y="220">x ∈ H</div>
+      <div class="sticker blue"   data-key="quotient" data-x="1120" data-y="140">G / N</div>
+      <div class="sticker terra"  data-key="zn"       data-x="300"  data-y="600">ℤ / nℤ</div>
+      <div class="sticker paper"  data-key="qed"      data-x="1180" data-y="700">∎</div>
+      <div class="sticker orange" data-key="iso"      data-x="760"  data-y="620">G ≅ H</div>
+    </div>
+    <p class="board-status" id="board-status"><span class="dot"></span><span class="text">Connecting…</span></p>
+
+    <!-- ================= FONT NOTES ================= -->
+    <div class="label">7 · Fonts used</div>
+    <table class="font-notes">
+      <tr><th>Role</th><th>In the book</th><th>On this page</th></tr>
+      <tr><td>Cover title &amp; authors</td><td>Bold <em>extended</em> grotesque, very wide tracking (Helvetica / Univers Bold Extended)</td>
+        <td style="font-family:var(--font-cover);font-stretch:var(--cover-stretch);font-weight:700;letter-spacing:.3em">ARCHIVO EXPANDED</td></tr>
+      <tr><td>Chapter &amp; section heads</td><td>Lucida Sans (regular for chapter title, demibold for section heads)</td>
+        <td style="font-family:var(--font-heading)">Lucida Sans <b style="font-weight:600">Demibold</b></td></tr>
+      <tr><td>Body text</td><td>Times Roman (with Times italic for emphasis)</td>
+        <td>Times New Roman <i>Italic</i> <b>Bold</b></td></tr>
+    </table>
+
+  </div>
+
+  <script type="module">
+    // ---------------------------------------------------------------
+    // 1. Local dragging — works even if Firebase can't be reached.
+    // ---------------------------------------------------------------
+    const BOARD_W = 1600, BOARD_H = 1000;          // shared coordinate space
+    const board    = document.getElementById("board");
+    const statusEl = document.getElementById("board-status");
+    const stickers = [...board.querySelectorAll(".sticker")];
+
+    const defaults = {}, pos = {};
+    let dragging = null;                            // key of sticker being dragged here
+    let save = () => {};                            // replaced once Firebase connects
+    let topZ = 10;
+
+    const setStatus = (cls, text) => {
+      statusEl.className = "board-status " + cls;
+      statusEl.querySelector(".text").textContent = text;
+    };
+    const scale = () => board.clientWidth / BOARD_W;
+    const place = (el, p) => {
+      el.style.left = (p.x / BOARD_W * 100) + "%";
+      el.style.top  = (p.y / BOARD_H * 100) + "%";
+    };
+    const clamp = (el, p) => {
+      const s = scale(), w = el.offsetWidth / s, h = el.offsetHeight / s;
+      return {
+        x: Math.round(Math.min(Math.max(p.x, 0), BOARD_W - w)),
+        y: Math.round(Math.min(Math.max(p.y, 0), BOARD_H - h)),
+      };
+    };
+
+    for (const el of stickers) {
+      const key = el.dataset.key;
+      defaults[key] = { x: +el.dataset.x, y: +el.dataset.y };
+      pos[key] = { ...defaults[key] };
+      place(el, pos[key]);
+
+      let start, origin, lastSent = 0;
+      el.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        el.setPointerCapture(e.pointerId);
+        dragging = key;
+        el.classList.add("dragging");
+        el.style.zIndex = ++topZ;
+        start = { x: e.clientX, y: e.clientY };
+        origin = { ...pos[key] };
+      });
+      el.addEventListener("pointermove", e => {
+        if (!el.hasPointerCapture(e.pointerId)) return;
+        const s = scale();
+        pos[key] = clamp(el, {
+          x: origin.x + (e.clientX - start.x) / s,
+          y: origin.y + (e.clientY - start.y) / s,
+        });
+        place(el, pos[key]);
+        const now = performance.now();               // live updates, max ~10/sec
+        if (now - lastSent > 100) { lastSent = now; save(key, pos[key]); }
+      });
+      const end = () => {
+        if (dragging !== key) return;
+        dragging = null;
+        el.classList.remove("dragging");
+        save(key, pos[key]);                          // final resting spot
+      };
+      el.addEventListener("pointerup", end);
+      el.addEventListener("pointercancel", end);
+    }
+
+    // ---------------------------------------------------------------
+    // 2. Firebase sync — shares positions with every visitor.
+    // ---------------------------------------------------------------
+    const firebaseConfig = {
+      apiKey: "AIzaSyDWbxERst7XviOyR9jQcMwYj3TIXn2b-lI",
+      authDomain: "personal-website-57fd8.firebaseapp.com",
+      databaseURL: "https://personal-website-57fd8-default-rtdb.firebaseio.com",
+      projectId: "personal-website-57fd8",
+      storageBucket: "personal-website-57fd8.firebasestorage.app",
+      messagingSenderId: "678888298266",
+      appId: "1:678888298266:web:3162305c80ef40e17d7ea3",
+    };
+
+    try {
+      const SDK = "https://www.gstatic.com/firebasejs/13.4.0/";
+      const { initializeApp } = await import(SDK + "firebase-app.js");
+      const { getDatabase, ref, set, onValue } = await import(SDK + "firebase-database.js");
+
+      const db = getDatabase(initializeApp(firebaseConfig));
+
+      save = (key, p) =>
+        set(ref(db, "stickers/" + key), p).catch(err => {
+          console.warn("Sticker save failed:", err.message);
+          setStatus("offline", "Can't save — check the database rules.");
+        });
+
+      onValue(ref(db, "stickers"), snap => {
+        const data = snap.val() || {};
+        for (const el of stickers) {
+          const key = el.dataset.key;
+          if (key === dragging) continue;           // don't fight the local drag
+          pos[key] = data[key] ?? defaults[key];
+          place(el, pos[key]);
+        }
+        setStatus("live", "Live — shared with everyone on this page.");
+      }, err => {
+        console.warn("Sticker sync failed:", err.message);
+        save = () => {};
+        setStatus("offline", "Not shared — database rules not published yet (dragging is local only).");
+      });
+    } catch (err) {
+      console.warn("Firebase didn't load:", err);
+      setStatus("offline", "Offline — dragging works, but positions aren't shared.");
+    }
+  </script>
+</body>
+</html>
