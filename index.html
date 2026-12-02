@@ -538,16 +538,21 @@
         else              { rememberOff(true);  music.pause(); }
       });
 
-      // First click anywhere else on the page starts the music (if autoplay was blocked)
-      const startOnFirstInteraction = e => {
-        if (button.contains(e.target)) return;        // the button handles itself
-        document.removeEventListener("pointerdown", startOnFirstInteraction);
-        if (music.paused && !prefersOff()) music.play().catch(() => {});
-      };
+      // If autoplay was blocked, the visitor's first tap/click/keypress starts the music.
+      // Phones only allow sound from a finished tap (touchend / click), not from a
+      // finger touching down, so listen for those — and keep listening until play works.
+      const GESTURES = ["click", "touchend", "keydown"];
+      const stopListening = () =>
+        GESTURES.forEach(t => document.removeEventListener(t, startOnFirstInteraction, true));
+      function startOnFirstInteraction(e) {
+        if (button.contains(e.target)) { stopListening(); return; }   // the button handles itself
+        if (!music.paused || prefersOff()) { stopListening(); return; }
+        music.play().then(stopListening).catch(() => {});             // blocked? try on the next tap
+      }
 
       if (!prefersOff()) {
         music.play().catch(() =>
-          document.addEventListener("pointerdown", startOnFirstInteraction)
+          GESTURES.forEach(t => document.addEventListener(t, startOnFirstInteraction, true))
         );
       }
       render();
